@@ -4,11 +4,12 @@ import { AuthController } from "./controller/auth.controller";
 
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { User } from "./schema/auth.shema";
+import { Utils } from "src/common/utils";
 
 @Module({
   imports: [
       TypeOrmModule.forFeature([User])
   ],
   controllers: [AuthController],
-  providers: [AuthService]
+  providers: [AuthService,Utils]
 }) export class AuthModule { }

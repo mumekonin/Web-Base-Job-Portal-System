@@ -15,3 +15,12 @@ export class CreateUserDto{
   @IsString()
   username:string;
 }
+export class LoginDto{
+  @IsNotEmpty()
+  @IsString()
+  username:string;
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(6)
+  password: string;
+}
