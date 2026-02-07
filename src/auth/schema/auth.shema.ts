@@ -1,7 +1,9 @@
-import { UserRole } from "src/common/role.enum";
-import {Column, CreateDateColumn, Entity, PrimaryGeneratedColumn} from "typeorm";
-@Entity("users")   //users is the database name
-export class User{  //User reperesent single record
+import { Entity, Column, PrimaryGeneratedColumn, OneToOne, CreateDateColumn } from "typeorm";
+import { UserRole } from "src/common/role.enum";import { JobSeekerProfile } from "src/Profile/shema/profile.shema";
+;
+
+@Entity("users")
+export class User {
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -11,15 +13,11 @@ export class User{  //User reperesent single record
   @Column({ unique: true })
   username: string;
 
-  @Column()
+  @Column({ select: false })
   password: string;
 
   @Column({ unique: true })
   email: string;
-
-  @Column({ nullable: true })
-  phoneNo?: string;
-
   @Column({
     type: "enum",
     enum: UserRole,
@@ -27,8 +25,10 @@ export class User{  //User reperesent single record
   })
   role: UserRole;
 
+  // Inverse side of the relationship
+  @OneToOne(() => JobSeekerProfile, (profile) => profile.user)
+  profile: JobSeekerProfile;
+
   @CreateDateColumn()
   createdAt: Date;
-
-
 }

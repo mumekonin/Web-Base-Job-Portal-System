@@ -9,9 +9,6 @@ export class CreateUserDto{
   @IsString()
   @IsNotEmpty()
   fullName: string;
-  @IsOptional()
-  @IsPhoneNumber()
-  phone?: string;
   @IsString()
   username:string;
 }

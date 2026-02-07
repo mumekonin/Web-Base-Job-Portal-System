@@ -31,17 +31,19 @@ export class AuthService {
       username: createUserDto.username,
       password: hashedPwd,
       email: createUserDto.email,
-      phoneNo: createUserDto.phone,
       role: UserRole.JOB_SEEKER
     });
     const savedaUser = await this.userRepo.save(newUser);
     return {
       Message: "user registor successfully",
-      userInfo: savedaUser
     }
   }
   async userLogin(loginDto: LoginDto) {
-    const existingUser = await this.userRepo.findOne({ where: {username: loginDto.username } })
+    console.log(loginDto)
+    const existingUser = await this.userRepo.findOne({ 
+  where: { username: loginDto.username },
+  select: ['id', 'username', 'password', 'role'] // 👈 Add 'password' here!
+});
     if (!existingUser) {
       throw new BadRequestException("user i not found")
     }
@@ -62,7 +64,6 @@ export class AuthService {
     };
   }
 async createEmployeAccount(createUserDto: CreateUserDto) {
-  console.log(createUserDto);
 const existingEmploye = await this.userRepo.findOne({
    where: [
     { username:createUserDto.username },
@@ -84,13 +85,11 @@ const existingEmploye = await this.userRepo.findOne({
       username: createUserDto.username,
       password: hashedPwd,
       email: createUserDto.email,
-      phoneNo: createUserDto.phone,
       role: UserRole.EMPLOYER
     });
     const savedaUser = await this.userRepo.save(newUser);
     return {
       Message: "Employe registor successfully",
-      userInfo: savedaUser
     }
   }
 }

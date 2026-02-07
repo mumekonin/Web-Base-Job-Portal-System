@@ -5,6 +5,7 @@ import { AuthModule } from './auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { JwtStrategy } from './common/guards/jwt.strategy';
+import { ProfileModule } from './Profile/profile.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { JwtStrategy } from './common/guards/jwt.strategy';
       }),
     }),
     AuthModule,
+    ProfileModule
   ],
   controllers: [AppController],
   providers: [AppService,JwtStrategy],
