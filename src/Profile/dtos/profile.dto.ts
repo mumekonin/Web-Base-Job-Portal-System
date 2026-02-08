@@ -12,3 +12,11 @@ export class JobSeekerProfileDto {
   @IsString()
    phone?: string;
 }
+export class employeProfileDto{
+  @IsString()
+  companyName:string;
+  @IsString()
+  companyAddress: String;
+  @IsString()
+  phone?: string;
+}
